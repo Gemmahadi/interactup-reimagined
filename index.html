@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InteractUp, Reimagined — Speak for 30 Seconds. Leave 1% Braver.</title>
+<meta name="description" content="InteractUp reimagined: India's free student leadership & public speaking community. Speak for 30 seconds in the live Speaker Booth, get your fluency scorecard, find your circle. 5,000+ members, 45+ colleges, 100% free.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0e'/%3E%3Ccircle cx='16' cy='13' r='5' fill='%23ffb224'/%3E%3Crect x='14' y='18' width='4' height='8' rx='2' fill='%23ffb224'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#booth">Skip to the Speaker Booth</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="InteractUp home">INTERACT<span>UP</span><em>·reimagined</em></a>
+    <nav aria-label="Main">
+      <a href="#booth">The Booth</a>
+      <a href="#circles">Find your circle</a>
+      <a href="#initiatives">Initiatives</a>
+      <a href="#streak">Streak</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-small" href="#join">Join free</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO + LIVE SPEAKER BOOTH ============ -->
+<section class="hero" id="booth">
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">InteractUp · Student leadership &amp; public speaking · 100% free</p>
+      <h1>Speak for <span class="hl">30 seconds.</span><br>Leave 1% braver.</h1>
+      <p class="lede">InteractUp is India's free community where 5,000+ students kill stage fear by actually speaking — not by reading about speaking. So this site won't make you read about it either. <strong>Your stage is below. Step up.</strong></p>
+      <ul class="hero-proof">
+        <li><strong>5,000+</strong> members</li>
+        <li><strong>45+</strong> colleges</li>
+        <li><strong>120+</strong> showcases</li>
+        <li><strong>300+</strong> stage fears beaten</li>
+      </ul>
+      <p class="motto">“You don't have to be great to start, but you have to start to be great.” <span>— the InteractUp motto</span></p>
+    </div>
+
+    <div class="booth" id="booth-card" aria-label="The 30-Second Speaker Booth">
+      <div class="booth-head">
+        <p class="booth-kicker">🎙 The 30-Second Speaker Booth</p>
+        <p class="booth-sub">Stage Anxiety Annihilator · live, in your browser, no sign-up</p>
+      </div>
+
+      <div class="booth-topic">
+        <p class="label">Your impromptu topic</p>
+        <p class="topic" id="topic-text">Tap “New topic” — then speak the moment the timer starts.</p>
+        <div class="booth-actions">
+          <button class="btn btn-ghost" id="btn-topic" type="button">↻ New topic</button>
+          <button class="btn btn-amber" id="btn-start" type="button">▶ Start 30s — speak now</button>
+        </div>
+      </div>
+
+      <div class="booth-stage" id="booth-stage">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52"></circle>
+        </svg>
+        <div class="timer" id="timer" aria-live="polite">30<span>s</span></div>
+        <canvas id="wave" width="520" height="72" aria-label="Live voice waveform"></canvas>
+        <p class="wave-note" id="wave-note">Mic off — tap Start and allow the microphone for a live waveform &amp; auto filler-count. No-mic mode still works: tap the filler buttons below every time you say “um” or “uh”.</p>
+      </div>
+
+      <div class="booth-controls" id="booth-controls" hidden>
+        <p class="label">Caught yourself saying it? Tap it. <span class="muted">(Manual filler counter — works without a mic.)</span></p>
+        <div class="filler-btns">
+          <button type="button" data-filler="um">“um” <b id="c-um">0</b></button>
+          <button type="button" data-filler="uh">“uh” <b id="c-uh">0</b></button>
+          <button type="button" data-filler="like">“like” <b id="c-like">0</b></button>
+          <button type="button" data-filler="youknow">“you know” <b id="c-youknow">0</b></button>
+        </div>
+        <button class="btn btn-outline" id="btn-stop" type="button">■ Stop &amp; get my scorecard</button>
+      </div>
+
+      <div class="scorecard" id="scorecard" hidden aria-live="polite">
+        <h3>Your up-skilling diagnostic</h3>
+        <p class="score-topic" id="score-topic"></p>
+        <dl class="scores">
+          <div><dt>Fluency score</dt><dd id="sc-fluency">—</dd></div>
+          <div><dt>Pace</dt><dd id="sc-pace">—</dd></div>
+          <div><dt>Filler words</dt><dd id="sc-fillers">—</dd></div>
+          <div><dt>Confidence</dt><dd id="sc-conf">—</dd></div>
+        </dl>
+        <p class="verdict" id="sc-verdict"></p>
+        <p class="score-note" id="sc-note"></p>
+        <div class="score-cta">
+          <a class="btn btn-amber" href="#join">Claim your first win — join free</a>
+          <button class="btn btn-ghost" id="btn-again" type="button">↻ Speak again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="wrap hero-foot">Concept redesign for the InteractUp Nexus National Hackathon (Unstop) · Numbers above are InteractUp's own published figures · Not the official interactup.in</p>
+</section>
+
+<!-- ============ 3 STEPS ============ -->
+<section class="steps">
+  <div class="wrap">
+    <p class="eyebrow light">Don't just watch. Jump in!</p>
+    <h2>Three steps. One braver you.</h2>
+    <ol class="steps-grid">
+      <li><span class="num">1</span><h3>Speak 30 seconds</h3><p>You just did — or you're about to. One impromptu topic, one timer, one honest scorecard. That's the whole first win.</p></li>
+      <li><span class="num">2</span><h3>Find your circle</h3><p>Answer 3 questions below. We match you to the InteractUp initiative that fits your goal — fluency, leadership, startups, or wellness.</p></li>
+      <li><span class="num">3</span><h3>Show up weekly</h3><p>Small batches, capped at 4–7 people. Teach a topic in 10 minutes, debate, pitch, repeat. Streaks pause on a loss — they never reset.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CIRCLE MATCHER ============ -->
+<section class="matcher" id="circles">
+  <div class="wrap">
+    <p class="eyebrow">Find your perfect circle</p>
+    <h2>Answer 3 questions. Meet your people.</h2>
+    <p class="section-sub">14 initiatives, one community. The matcher points you at the right door — every door is free.</p>
+    <form class="quiz" id="quiz">
+      <fieldset>
+        <legend>1 · What do you want most right now?</legend>
+        <div class="opts" data-q="goal">
+          <button type="button" data-v="speak">🎤 Speak without fear</button>
+          <button type="button" data-v="lead">🧭 Lead &amp; think on my feet</button>
+          <button type="button" data-v="build">🚀 Build a startup</button>
+          <button type="button" data-v="calm">🌿 Friends &amp; calm</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>2 · How do you learn best?</legend>
+        <div class="opts" data-q="style">
+          <button type="button" data-v="solo">Solo reps, then feedback</button>
+          <button type="button" data-v="group">In a small group</button>
+          <button type="button" data-v="stage">On a real stage</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>3 · When can you show up?</legend>
+        <div class="opts" data-q="time">
+          <button type="button" data-v="weekday">Weekday evenings</button>
+          <button type="button" data-v="weekend">Weekends</button>
+          <button type="button" data-v="anytime">Whenever — I'm all in</button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="match" id="match" hidden aria-live="polite">
+      <h3>Your circle: <span id="match-name"></span></h3>
+      <p id="match-why"></p>
+      <p class="match-also">Also for you: <span id="match-also"></span></p>
+      <a class="btn btn-amber" href="#join">Join this circle — free</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INITIATIVES ============ -->
+<section class="initiatives" id="initiatives">
+  <div class="wrap">
+    <p class="eyebrow">14+ inclusive initiatives</p>
+    <h2>One community, fourteen doors in.</h2>
+    <p class="section-sub">Every initiative is 100% free. Filter by what you want to grow.</p>
+    <div class="filters" role="group" aria-label="Filter initiatives">
+      <button type="button" data-f="all" class="on">All 14</button>
+      <button type="button" data-f="speak">🎤 Speak</button>
+      <button type="button" data-f="lead">🧭 Lead</button>
+      <button type="button" data-f="build">🚀 Build</button>
+      <button type="button" data-f="calm">🌿 Wellness</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="pillars">
+  <div class="wrap">
+    <p class="eyebrow light">Our growth promise — development &amp; happiness</p>
+    <h2>Built on three pillars.</h2>
+    <div class="pillar-grid">
+      <article><span class="p-ico" aria-hidden="true">🤝</span><h3>Supportive Peer Network</h3><p>No card-swapping ego. Students, MBAs, CAs and creatives connect as genuine, supportive peers — and stay that way.</p></article>
+      <article><span class="p-ico" aria-hidden="true">🎤</span><h3>Fearless Impromptu Expression</h3><p>Crush stage anxiety and public-speaking fear in weekly certified fluency batches — small groups, real topics, real reps.</p></article>
+      <article><span class="p-ico" aria-hidden="true">🌿</span><h3>Wellness &amp; Authentic Bonds</h3><p>Curated wellness circles that provide absolute life support. Strangers become deep family.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STREAK LADDER ============ -->
+<section class="streak" id="streak">
+  <div class="wrap streak-grid">
+    <div>
+      <p class="eyebrow">Certificate streak system</p>
+      <h2>Win. Climb. Never lose your place.</h2>
+      <p class="section-sub">Win soft-skill competitions, fluency debates and showcases to move up the ladder and claim secure, verified achievement certificates — each with a LinkedIn verification ID for your resume.</p>
+      <p><strong>The rule that makes it fair:</strong> losing does <em>not</em> reset your rank. Your level is saved — your next victory picks up exactly where your streak paused.</p>
+      <div class="streak-demo">
+        <p class="label">Try it — your demo streak (stored only in your browser)</p>
+        <p class="streak-count"><span id="demo-streak">0</span> wins in a row</p>
+        <button class="btn btn-amber" id="btn-win" type="button">🏆 I won this week</button>
+        <button class="btn btn-ghost" id="btn-loss" type="button">I lost this week — streak pauses, not resets</button>
+        <p class="muted small">Demo only. Real streaks live on your InteractUp member profile.</p>
+      </div>
+    </div>
+    <ol class="ladder" id="ladder">
+      <li data-rung="0"><button type="button"><b>First Win</b><span>Your first 30-second speech, scored.</span></button></li>
+      <li data-rung="1"><button type="button"><b>5-Win Streak</b><span>Certificate of Participation, LinkedIn-verified.</span></button></li>
+      <li data-rung="2"><button type="button"><b>10-Win Streak</b><span>Fluency certificate + showcase slot.</span></button></li>
+      <li data-rung="3"><button type="button"><b>25-Win Streak</b><span>Leadership certificate + mentor a batch.</span></button></li>
+      <li data-rung="4"><button type="button"><b>50-Win Streak</b><span>Career Vault: offer letter, LOR &amp; alumni guild.</span></button></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ COMMITTEES ============ -->
+<section class="committees">
+  <div class="wrap">
+    <p class="eyebrow">Leadership &amp; governance</p>
+    <h2>Run by students. Steered by three committees.</h2>
+    <div class="comm-grid">
+      <article><h3>🎓 Skill Development</h3><p>Communication, critical thinking, leadership, competitions and professional development.</p></article>
+      <article><h3>🏢 Corporate</h3><p>Corporate exposure, professional networking, industry engagement and partnerships.</p></article>
+      <article><h3>🚀 Startup</h3><p>Entrepreneurship, innovation, founders, startup professionals and aspiring entrepreneurs.</p></article>
+    </div>
+    <p class="comm-note">National Core Committee members serve across tenures — 2024–25, 2025–26 and the current 2026–27 tenure — and every member's work is recognised publicly on the community leaderboard.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions, answered straight</p>
+    <h2>Before you ask…</h2>
+    <details open>
+      <summary>Is InteractUp really 100% free?</summary>
+      <p>Yes. Membership, fluency batches, debates, showcases and certificates cost nothing. The community is a registered NGO run by student volunteers — there is no paid tier to unlock.</p>
+    </details>
+    <details>
+      <summary>I've never spoken on stage. Can I still join?</summary>
+      <p>That's exactly who it's for. Most members join because of stage fear. You start with the 30-Second Speaker Booth above, then join a fluency batch capped at 4 people — small enough that nobody gets lost in the crowd.</p>
+    </details>
+    <details>
+      <summary>What actually happens in a fluency batch?</summary>
+      <p>Weekly coach-led sessions: impromptu topics, timed speeches, debates and instant diagnostics on filler words, pace and confidence. Batches are small (capped at 4) so everyone speaks every session.</p>
+    </details>
+    <details>
+      <summary>Are the certificates real? Can I put them on LinkedIn?</summary>
+      <p>Yes — every certificate carries a secure verification ID you can add to your LinkedIn profile and resume, and employers can verify it against the community's records.</p>
+    </details>
+    <details>
+      <summary>How do I join?</summary>
+      <p>Fill in the form below and send it — it opens WhatsApp to the community's published number with your details pre-filled. A volunteer confirms your circle and your first batch slot. No app to install, no payment, no paperwork.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ JOIN ============ -->
+<section class="join" id="join">
+  <div class="wrap narrow">
+    <p class="eyebrow light">Central application portal</p>
+    <h2>Your first 30 seconds are done.<br>Your first circle is one message away.</h2>
+    <form id="join-form" novalidate>
+      <label>Your name
+        <input type="text" id="jf-name" name="name" placeholder="e.g. Aarav Sharma" autocomplete="name" required minlength="2">
+      </label>
+      <label>WhatsApp / email
+        <input type="text" id="jf-contact" name="contact" placeholder="WhatsApp number or email" autocomplete="email" required>
+      </label>
+      <label>I want to grow in
+        <select id="jf-goal" name="goal">
+          <option value="Public speaking & stage confidence">Public speaking &amp; stage confidence</option>
+          <option value="Leadership & impromptu thinking">Leadership &amp; impromptu thinking</option>
+          <option value="Startups & building">Startups &amp; building</option>
+          <option value="Wellness & friendships">Wellness &amp; friendships</option>
+        </select>
+      </label>
+      <p class="form-error" id="jf-error" role="alert" hidden></p>
+      <button class="btn btn-amber btn-big" type="submit">Send my join request →</button>
+      <p class="muted small">Opens WhatsApp to InteractUp's published number (+91 83838 48516) with your message pre-filled. Nothing is stored on this site.</p>
+    </form>
+    <div class="join-done" id="join-done" hidden aria-live="polite">
+      <h3>✅ Request ready — one tap to send</h3>
+      <p>Hi <b id="jd-name"></b> — your message is prepared. Tap below to open WhatsApp and send it to InteractUp. A volunteer will confirm your circle and first batch slot.</p>
+      <a class="btn btn-amber btn-big" id="jd-wa" href="#" target="_blank" rel="noopener">Open WhatsApp &amp; send</a>
+      <button class="btn btn-ghost" id="jd-edit" type="button">Edit details</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="brand">INTERACT<span>UP</span></p>
+      <p class="muted">A concept redesign of interactup.in, built for the InteractUp Nexus National Hackathon (Round 1 — Website Reimagination Challenge) on Unstop. Not affiliated with or endorsed by InteractUp.</p>
+    </div>
+    <div>
+      <p><strong>Hackathon</strong></p>
+      <p><a href="https://unstop.com/hackathons/interactup-nexus-national-hackathon-interactup-1828645" target="_blank" rel="noopener">InteractUp Nexus National Hackathon ↗</a></p>
+      <p>Round 1 ends 12 Dec 2026 · Online · Solo entry</p>
+    </div>
+    <div>
+      <p><strong>Built with</strong></p>
+      <p>Vanilla HTML · CSS · JavaScript — no frameworks, no build step, no tracking. <a href="TOOLS-AI-DISCLOSURE.md">Tools &amp; AI Disclosure ↗</a></p>
+    </div>
+  </div>
+  <p class="wrap foot-base">© 2026 — Concept entry. InteractUp name, motto and figures belong to InteractUp (interactup.in). “Speak for 30 seconds. Leave 1% braver.” is this redesign's concept line.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
